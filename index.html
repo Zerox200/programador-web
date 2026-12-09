@@ -1,66 +1,110 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Programador — Apps y Proyectos</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zerox200 — Apps y Proyectos de Software</title>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">&lt;/&gt; Programador</div>
-    <nav class="nav">
-      <a href="#proyectos">Proyectos</a>
-      <a href="#ideas">En desarrollo</a>
-    </nav>
+    <div class="topbar-inner">
+      <a href="#" class="brand">Zerox<span>200</span></a>
+      <nav class="nav-links">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#ideas">Ideas</a>
+        <a href="https://github.com/Zerox200" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <h1>Mis Aplicaciones y Proyectos de Software</h1>
-      <p>Explora aplicaciones web, móviles y herramientas creadas para resolver problemas reales.</p>
+      <span class="hero-tag">Laboratorio de Software &amp; Utilidades</span>
+      <h1>Construyo herramientas digitales para resolver problemas reales.</h1>
+      <p>
+        Desarrollo aplicaciones web y móviles enfocadas en la simplicidad, el trabajo diario
+        y la utilidad práctica. Aquí documento lo que ya está funcionando y lo que viene en camino.
+      </p>
+      <div class="hero-actions">
+        <a href="#proyectos" class="btn primary">Explorar proyectos</a>
+        <a href="https://github.com/Zerox200" target="_blank" rel="noopener" class="btn secondary">Perfil en GitHub</a>
+      </div>
     </section>
 
-    <section id="proyectos">
+    <div class="filter-bar" role="group" aria-label="Filtrar proyectos por categoría">
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">Todas</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="mobile">Android</button>
+        <button class="filter-btn" data-filter="idea">Ideas</button>
+      </div>
+      <span class="filter-count" id="filterCount">Mostrando 3 elementos</span>
+    </div>
+
+    <section id="proyectos" class="filter-section">
       <h2>Proyectos</h2>
       <p class="section-desc">Aplicaciones web y móviles listas o en etapa piloto.</p>
 
       <div class="grid">
-        <article class="card">
+        <article class="card" data-category="web">
           <div class="card-header">
             <span class="badge web">Web</span>
             <span class="status done">Activo</span>
           </div>
           <h3>Control de Negocio</h3>
           <p>Aplicación web para registro diario de ventas, gastos, inventario y control de créditos.</p>
+          <div class="tech-list">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+          </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-category="mobile">
           <div class="card-header">
             <span class="badge mobile">Android</span>
             <span class="status progress">En progreso</span>
           </div>
           <h3>Asistente de Reportes por Voz</h3>
           <p>App móvil activada por voz para dictar reportes técnicos y enviarlos rápido por WhatsApp.</p>
+          <div class="tech-list">
+            <span>Android Studio</span>
+            <span>Voz</span>
+            <span>Utilidad</span>
+          </div>
         </article>
       </div>
     </section>
 
-    <section id="ideas">
+    <section id="ideas" class="filter-section">
       <h2>Próximas Ideas / En Desarrollo</h2>
       <p class="section-desc">Conceptos y herramientas en fase de diseño.</p>
 
       <div class="grid">
-        <article class="card">
+        <article class="card" data-category="idea">
           <div class="card-header">
             <span class="badge idea">Idea</span>
             <span class="status planned">Planeado</span>
           </div>
           <h3>Portal de Herramientas</h3>
           <p>Colección de utilidades ligeras para optimizar tareas diarias de taller y oficina.</p>
+          <div class="tech-list">
+            <span>Web App</span>
+            <span>Productividad</span>
+          </div>
         </article>
       </div>
     </section>
   </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Hecho con código limpio por <strong>Zerox200</strong> · En constante evolución.</p>
+      <a href="https://github.com/Zerox200" target="_blank" rel="noopener">github.com/Zerox200</a>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
 </body>
 </html>
