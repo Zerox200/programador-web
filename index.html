@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zerox200 — Apps y Proyectos de Software</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zerox200 — Apps y Proyectos</title>
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <header class="topbar">
@@ -13,7 +13,7 @@
       <nav class="nav-links">
         <a href="#proyectos">Proyectos</a>
         <a href="#ideas">Ideas</a>
-        <a href="https://github.com/Zerox200" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Zerox200" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
@@ -23,75 +23,136 @@
       <span class="hero-tag">Laboratorio de Software &amp; Utilidades</span>
       <h1>Construyo herramientas digitales para resolver problemas reales.</h1>
       <p>
-        Desarrollo aplicaciones web y móviles enfocadas en la simplicidad, el trabajo diario
-        y la utilidad práctica. Aquí documento lo que ya está funcionando y lo que viene en camino.
+        Desarrollo aplicaciones web y móviles enfocadas en la simplicidad, el trabajo
+        diario y la utilidad práctica. Aquí documento lo que ya está funcionando y lo
+        que viene en camino.
       </p>
       <div class="hero-actions">
         <a href="#proyectos" class="btn primary">Explorar proyectos</a>
-        <a href="https://github.com/Zerox200" target="_blank" rel="noopener" class="btn secondary">Perfil en GitHub</a>
+        <a href="#ideas" class="btn secondary">Ver próximas ideas</a>
       </div>
     </section>
 
-    <div class="filter-bar" role="group" aria-label="Filtrar proyectos por categoría">
-      <div class="filter-buttons">
-        <button class="filter-btn active" data-filter="all">Todas</button>
-        <button class="filter-btn" data-filter="web">Web</button>
-        <button class="filter-btn" data-filter="mobile">Android</button>
-        <button class="filter-btn" data-filter="idea">Ideas</button>
+    <div class="filter-bar">
+      <div class="filter-buttons" role="group" aria-label="Filtrar proyectos por categoría">
+        <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+        <button type="button" class="filter-btn" data-filter="web">Web</button>
+        <button type="button" class="filter-btn" data-filter="mobile">Móvil</button>
+        <button type="button" class="filter-btn" data-filter="idea">Ideas</button>
       </div>
-      <span class="filter-count" id="filterCount">Mostrando 3 elementos</span>
+      <span class="filter-count" id="filterCount">Mostrando todos</span>
     </div>
 
-    <section id="proyectos" class="filter-section">
-      <h2>Proyectos</h2>
-      <p class="section-desc">Aplicaciones web y móviles listas o en etapa piloto.</p>
+    <section id="proyectos" class="catalog-section">
+      <h2>Proyectos en marcha</h2>
+      <p class="section-desc">
+        Aplicaciones activas, prototipos funcionales y herramientas en desarrollo.
+      </p>
 
       <div class="grid">
         <article class="card" data-category="web">
           <div class="card-header">
             <span class="badge web">Web</span>
-            <span class="status done">Activo</span>
+            <span class="status">Activo</span>
           </div>
           <h3>Control de Negocio</h3>
-          <p>Aplicación web para registro diario de ventas, gastos, inventario y control de créditos.</p>
+          <p>
+            Gestión diaria de ventas, gastos, utilidades, inventario y créditos de
+            clientes con cierres mensuales protegidos.
+          </p>
+
+          <div class="card-media">
+            <img
+              src="assets/img/control-negocio-preview.png"
+              alt="Vista previa de Control de Negocio"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="card-actions">
+            <button
+              type="button"
+              class="btn-media"
+              data-media-type="image"
+              data-media-src="assets/img/control-negocio-preview.png"
+              data-media-title="Control de Negocio — Vista general"
+            >
+              Ver captura
+            </button>
+            <button
+              type="button"
+              class="btn-media"
+              data-media-type="video"
+              data-media-src="assets/video/control-negocio-demo.mp4"
+              data-media-title="Control de Negocio — Demostración"
+            >
+              Ver video
+            </button>
+          </div>
+
           <div class="tech-list">
             <span>HTML</span>
             <span>CSS</span>
             <span>JavaScript</span>
+            <span>Supabase</span>
           </div>
         </article>
 
         <article class="card" data-category="mobile">
           <div class="card-header">
-            <span class="badge mobile">Android</span>
-            <span class="status progress">En progreso</span>
+            <span class="badge mobile">Móvil</span>
+            <span class="status">En desarrollo</span>
           </div>
-          <h3>Asistente de Reportes por Voz</h3>
-          <p>App móvil activada por voz para dictar reportes técnicos y enviarlos rápido por WhatsApp.</p>
+          <h3>CHARVIS — Asistente por Voz</h3>
+          <p>
+            Aplicación nativa para Android diseñada para dictar reportes operativos y
+            notas rápidas manos libres hacia WhatsApp.
+          </p>
           <div class="tech-list">
             <span>Android Studio</span>
-            <span>Voz</span>
-            <span>Utilidad</span>
+            <span>Kotlin / Java</span>
+            <span>Reconocimiento de Voz</span>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="ideas" class="filter-section">
-      <h2>Próximas Ideas / En Desarrollo</h2>
-      <p class="section-desc">Conceptos y herramientas en fase de diseño.</p>
+    <section id="ideas" class="catalog-section">
+      <h2>Ideas y próximos desarrollos</h2>
+      <p class="section-desc">
+        Conceptos planificados para seguir ampliando el ecosistema de herramientas.
+      </p>
 
       <div class="grid">
         <article class="card" data-category="idea">
           <div class="card-header">
             <span class="badge idea">Idea</span>
-            <span class="status planned">Planeado</span>
+            <span class="status">Planificado</span>
           </div>
-          <h3>Portal de Herramientas</h3>
-          <p>Colección de utilidades ligeras para optimizar tareas diarias de taller y oficina.</p>
+          <h3>Módulo de Diagnóstico Técnico</h3>
+          <p>
+            Registro estructurado de fallas, lecturas eléctricas y bitácora de
+            mantenimiento preventivo.
+          </p>
+          <div class="tech-list">
+            <span>Utilidad Técnica</span>
+            <span>Offline First</span>
+          </div>
+        </article>
+
+        <article class="card" data-category="idea">
+          <div class="card-header">
+            <span class="badge idea">Idea</span>
+            <span class="status">Planificado</span>
+          </div>
+          <h3>Catálogo Digital Rápido</h3>
+          <p>
+            Generador ligero de listas de precios y pedidos directos para pequeños
+            comercios locales.
+          </p>
           <div class="tech-list">
             <span>Web App</span>
-            <span>Productividad</span>
+            <span>WhatsApp API</span>
           </div>
         </article>
       </div>
@@ -100,10 +161,24 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p>Hecho con código limpio por <strong>Zerox200</strong> · En constante evolución.</p>
-      <a href="https://github.com/Zerox200" target="_blank" rel="noopener">github.com/Zerox200</a>
+      <p>Zerox200 — Portafolio de aplicaciones y proyectos.</p>
+      <a href="https://github.com/Zerox200" target="_blank" rel="noopener noreferrer">
+        github.com/Zerox200
+      </a>
     </div>
   </footer>
+
+  <!-- Modal visor de capturas y videos -->
+  <div class="media-modal" id="mediaModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mediaModalTitle">
+    <div class="media-modal-backdrop" data-close-modal></div>
+    <div class="media-modal-dialog">
+      <div class="media-modal-header">
+        <h3 id="mediaModalTitle">Vista previa</h3>
+        <button type="button" class="media-modal-close" id="mediaModalClose" aria-label="Cerrar vista previa">&times;</button>
+      </div>
+      <div class="media-modal-body" id="mediaModalBody"></div>
+    </div>
+  </div>
 
   <script src="js/app.js"></script>
 </body>
