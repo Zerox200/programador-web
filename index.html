@@ -55,16 +55,17 @@
             <span class="badge web">Web</span>
             <span class="status">Activo</span>
           </div>
-          <h3>Control de Negocio</h3>
+          <h3>MiCaja EC — Control de Negocio</h3>
           <p>
-            Gestión diaria de ventas, gastos, utilidades, inventario y créditos de
-            clientes con cierres mensuales protegidos.
+            Controla la caja diaria, los fiados y el inventario de tu negocio desde el
+            celular o la PC. Separa efectivo y transferencia, calcula tu ganancia al
+            instante y envía el cierre por WhatsApp.
           </p>
 
           <div class="card-media">
             <img
               src="assets/img/control-negocio-preview.png"
-              alt="Vista previa de Control de Negocio"
+              alt="Vista previa de MiCaja EC"
               loading="lazy"
             />
           </div>
@@ -75,7 +76,7 @@
               class="btn-media"
               data-media-type="image"
               data-media-src="assets/img/control-negocio-preview.png"
-              data-media-title="Control de Negocio — Vista general"
+              data-media-title="MiCaja EC — Vista general"
             >
               Ver captura
             </button>
@@ -84,9 +85,18 @@
               class="btn-media"
               data-media-type="video"
               data-media-src="assets/video/control-negocio-demo.mp4"
-              data-media-title="Control de Negocio — Demostración"
+              data-media-title="MiCaja EC — Demostración"
             >
               Ver video
+            </button>
+            <button
+              type="button"
+              class="btn-media btn-details"
+              data-media-type="details"
+              data-template-id="detalles-micaja"
+              data-media-title="MiCaja EC — Guía y funcionamiento"
+            >
+              Detalles
             </button>
           </div>
 
@@ -159,6 +169,110 @@
     </section>
   </main>
 
+  <!-- Contenido detallado de MiCaja EC para el modal -->
+  <template id="detalles-micaja">
+    <div class="modal-details">
+      <div class="detail-block">
+        <h4>¿Qué es MiCaja EC?</h4>
+        <p>
+          <strong>MiCaja EC</strong> es una aplicación web diseñada especialmente para
+          pequeños negocios, tiendas de barrio, talleres, peluquerías y emprendedores en
+          Ecuador que necesitan llevar el control diario de su dinero, sus ventas al
+          fiado y su inventario de forma rápida, ordenada y sin depender de cuadernos
+          sueltos ni programas complicados.
+        </p>
+        <p>
+          Funciona directamente desde el navegador en celulares, tablets o computadoras,
+          sin requerir instalaciones pesadas, y mantiene toda la información respaldada
+          en la nube asociada a la cuenta privada de cada negocio.
+        </p>
+      </div>
+
+      <div class="detail-block">
+        <h4>¿Para quién está pensada?</h4>
+        <ul>
+          <li><strong>Tiendas de barrio y minimarkets:</strong> registran ventas rápidas y manejan crédito de confianza (fiados) con clientes frecuentes.</li>
+          <li><strong>Talleres mecánicos, técnicos y servicios:</strong> separan ingresos por mano de obra o repuestos, controlan gastos operativos y envían resúmenes diarios.</li>
+          <li><strong>Peluquerías, salones y pequeños comercios:</strong> conocen su ganancia real al final del día diferenciando efectivo y transferencias.</li>
+          <li><strong>Emprendedores:</strong> ordenan sus cuentas desde cero con una herramienta intuitiva y accesible desde cualquier dispositivo.</li>
+        </ul>
+      </div>
+
+      <div class="detail-block">
+        <h4>Cómo funciona (paso a paso)</h4>
+        <ol>
+          <li>
+            <strong>Acceso seguro y protección de sesión:</strong> el dueño o encargado inicia sesión con su correo y contraseña. Incluye opción de mantener sesión en dispositivos de confianza, bloqueo automático por inactividad y ocultamiento de paneles al cambiar de app, ideal para equipos en mostrador.
+          </li>
+          <li>
+            <strong>Registro diario de caja (Ventas y Gastos):</strong> con un par de toques se registra cada entrada (Venta +) o salida de dinero (Gasto / Pago -), indicando detalle, monto y método de pago (Efectivo o Transferencia), calculando al instante la ganancia neta del día.
+          </li>
+          <li>
+            <strong>Gestión de fiados y cobranza:</strong> registra nombre del cliente, detalle y monto pendiente. Permite cargar abonos parciales, recalcula el saldo restante, guarda el historial de cada pago y facilita enviar comprobantes o recordatorios directos por WhatsApp.
+          </li>
+          <li>
+            <strong>Control de inventario ágil:</strong> permite cargar artículos con precio y existencias, sumar stock rápido (+1, +5), descontar unidades automáticamente al vender o dejar existencias en 0 sin alterar el historial de ventas pasadas.
+          </li>
+          <li>
+            <strong>Consultas históricas y cierre por WhatsApp:</strong> revisa movimientos y fiados por día o mes (con cierres históricos protegidos contra cambios accidentales) y genera con un botón el resumen diario listo para enviar por WhatsApp.
+          </li>
+        </ol>
+      </div>
+
+      <div class="detail-block">
+        <h4>Módulos principales</h4>
+        <div class="detail-table-wrap">
+          <table class="detail-table">
+            <thead>
+              <tr>
+                <th>Módulo</th>
+                <th>Qué permite hacer</th>
+                <th>Beneficio práctico</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Caja Diaria</strong></td>
+                <td>Registrar ventas y gastos diferenciando Efectivo y Transferencia.</td>
+                <td>Evita confusiones al cuadrar el dinero físico frente al saldo bancario.</td>
+              </tr>
+              <tr>
+                <td><strong>Fiados y Abonos</strong></td>
+                <td>Llevar lista de clientes con deuda, abonos parciales y cobros completos.</td>
+                <td>Elimina olvidos y discusiones gracias al historial claro de cada abono.</td>
+              </tr>
+              <tr>
+                <td><strong>Inventario</strong></td>
+                <td>Agregar productos, ajustar stock rápido y descontar al vender.</td>
+                <td>Controla qué productos se agotan sin perder el historial contable.</td>
+              </tr>
+              <tr>
+                <td><strong>Cierre por WhatsApp</strong></td>
+                <td>Generar automáticamente el reporte del día con totales y desglose.</td>
+                <td>Comparte el resultado de la jornada en segundos con socios o encargados.</td>
+              </tr>
+              <tr>
+                <td><strong>Consultas y Respaldo</strong></td>
+                <td>Revisar movimientos diarios y mensuales en la nube con bloqueo por inactividad.</td>
+                <td>Información disponible desde cualquier equipo y protegida ante terceros.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <h4>Ventajas clave frente al cuaderno tradicional</h4>
+        <ul>
+          <li><strong>Cero cálculos manuales al cierre:</strong> ventas, gastos, efectivo, transferencias y ganancia se actualizan en tiempo real.</li>
+          <li><strong>Cobranza ordenada sin fricción:</strong> separa fiados pendientes de los ya cobrados y agiliza el contacto por WhatsApp.</li>
+          <li><strong>Historial confiable:</strong> los registros de meses anteriores quedan protegidos para consulta, mientras los fiados pendientes siguen abiertos hasta su pago total.</li>
+          <li><strong>Ligera y multiplataforma:</strong> abre rápido incluso en teléfonos sencillos y se adapta a pantalla vertical (móvil) u horizontal (PC).</li>
+        </ul>
+      </div>
+    </div>
+  </template>
+
   <footer class="footer">
     <div class="container footer-inner">
       <p>Zerox200 — Portafolio de aplicaciones y proyectos.</p>
@@ -168,7 +282,7 @@
     </div>
   </footer>
 
-  <!-- Modal visor de capturas y videos -->
+  <!-- Modal visor de capturas, videos y detalles -->
   <div class="media-modal" id="mediaModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mediaModalTitle">
     <div class="media-modal-backdrop" data-close-modal></div>
     <div class="media-modal-dialog">

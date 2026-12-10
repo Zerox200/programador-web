@@ -38,19 +38,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   applyFilter("all");
 
-  // --- Visor Modal de Imágenes y Videos ---
+  // --- Visor Modal de Imágenes, Videos y Detalles ---
   const modal = document.getElementById("mediaModal");
   const modalTitle = document.getElementById("mediaModalTitle");
   const modalBody = document.getElementById("mediaModalBody");
   const modalClose = document.getElementById("mediaModalClose");
 
-  function openMediaModal(type, src, title) {
-    if (!modal || !modalBody || !src) return;
+  function openMediaModal({ type, src, templateId, title }) {
+    if (!modal || !modalBody) return;
 
     modalTitle.textContent = title || "Vista previa";
     modalBody.innerHTML = "";
+    modalBody.classList.remove("is-details-view");
 
-    if (type === "video") {
+    if (type === "details" && templateId) {
+      const tpl = document.getElementById(templateId);
+      if (!tpl) return;
+      modalBody.classList.add("is-details-view");
+      modalBody.appendChild(tpl.content.cloneNode(true));
+      modalBody.scrollTop = 0;
+    } else if (type === "video" && src) {
       const video = document.createElement("video");
       video.src = src;
       video.controls = true;
@@ -58,11 +65,13 @@ document.addEventListener("DOMContentLoaded", () => {
       video.playsInline = true;
       video.setAttribute("playsinline", "");
       modalBody.appendChild(video);
-    } else {
+    } else if (src) {
       const img = document.createElement("img");
       img.src = src;
       img.alt = title || "Captura de proyecto";
       modalBody.appendChild(img);
+    } else {
+      return;
     }
 
     modal.classList.add("is-open");
@@ -80,20 +89,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     modalBody.innerHTML = "";
+    modalBody.classList.remove("is-details-view");
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
   }
 
   document.addEventListener("click", (event) => {
-    const trigger = event.target.closest(".btn-media[data-media-src]");
+    const trigger = event.target.closest(".btn-media");
     if (trigger) {
       event.preventDefault();
-      openMediaModal(
-        trigger.dataset.mediaType,
-        trigger.dataset.mediaSrc,
-        trigger.dataset.mediaTitle
-      );
+      openMediaModal({
+        type: trigger.dataset.mediaType,
+        src: trigger.dataset.mediaSrc,
+        templateId: trigger.dataset.templateId,
+        title: trigger.dataset.mediaTitle,
+      });
       return;
     }
 
