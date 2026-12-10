@@ -327,6 +327,27 @@ section p {
   margin-top: 0.85rem;
 }
 
+.btn-launch {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  background-color: #38bdf8;
+  color: #0b0f17;
+  border: 1px solid #38bdf8;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-launch:hover {
+  background-color: #7dd3fc;
+  border-color: #7dd3fc;
+}
+
 .btn-media {
   background-color: #0b0f17;
   color: #e2e8f0;
@@ -533,6 +554,13 @@ section p {
 
 .detail-table tr:last-child td {
   border-bottom: none;
+}
+
+.detail-cta {
+  padding-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 /* Pie de página */

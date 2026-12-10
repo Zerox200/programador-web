@@ -96,7 +96,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.addEventListener("click", (event) => {
-    const trigger = event.target.closest(".btn-media");
+    const trigger = event.target.closest(
+      ".btn-media[data-media-src], .btn-media[data-template-id]"
+    );
     if (trigger) {
       event.preventDefault();
       openMediaModal({
