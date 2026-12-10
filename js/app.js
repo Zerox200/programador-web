@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalClose = document.getElementById("mediaModalClose");
 
   function openMediaModal(type, src, title) {
-    if (!modal || !modalBody) return;
+    if (!modal || !modalBody || !src) return;
 
     modalTitle.textContent = title || "Vista previa";
     modalBody.innerHTML = "";
@@ -56,6 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
       video.controls = true;
       video.autoplay = true;
       video.playsInline = true;
+      video.setAttribute("playsinline", "");
       modalBody.appendChild(video);
     } else {
       const img = document.createElement("img");
@@ -85,8 +86,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.addEventListener("click", (event) => {
-    const trigger = event.target.closest("[data-media-src]");
+    const trigger = event.target.closest(".btn-media[data-media-src]");
     if (trigger) {
+      event.preventDefault();
       openMediaModal(
         trigger.dataset.mediaType,
         trigger.dataset.mediaSrc,
@@ -95,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (event.target.matches("[data-close-modal]")) {
+    if (event.target.closest("[data-close-modal]")) {
       closeMediaModal();
     }
   });
