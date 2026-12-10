@@ -285,7 +285,6 @@ section p {
   color: #94a3b8;
 }
 
-/* Etiquetas de tecnología dentro de cada tarjeta */
 .tech-list {
   display: flex;
   flex-wrap: wrap;
@@ -333,7 +332,6 @@ section p {
   display: none;
 }
 
-/* Ajustes para pantallas de teléfono */
 @media (max-width: 600px) {
   .topbar-inner {
     padding: 0.85rem 1rem;
