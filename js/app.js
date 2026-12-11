@@ -13,12 +13,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const sections = document.querySelectorAll(".catalog-section");
   const filterCount = document.getElementById("filterCount");
 
+  function syncActiveFilterButton(category) {
+    filterButtons.forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.filter === category);
+    });
+  }
+
   function applyFilter(category) {
+    const targetCategory = category || "all";
     let visibleCards = 0;
 
     cards.forEach((card) => {
       const cardCategory = card.dataset.category;
-      const matches = category === "all" || cardCategory === category;
+      const matches = targetCategory === "all" || cardCategory === targetCategory;
       card.classList.toggle("is-hidden", !matches);
       if (matches) visibleCards++;
     });
@@ -28,9 +35,11 @@ document.addEventListener("DOMContentLoaded", () => {
       section.classList.toggle("is-hidden", !hasVisible);
     });
 
+    syncActiveFilterButton(targetCategory);
+
     if (filterCount) {
       filterCount.textContent =
-        category === "all"
+        targetCategory === "all"
           ? `Mostrando todos (${visibleCards})`
           : `Mostrando ${visibleCards} ${visibleCards === 1 ? "resultado" : "resultados"}`;
     }
@@ -38,10 +47,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      filterButtons.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      applyFilter(btn.dataset.filter);
-      trackEvent("filtrar_proyectos", { categoria: btn.dataset.filter });
+      const category = btn.dataset.filter || "all";
+      applyFilter(category);
+      trackEvent("filtrar_proyectos", { categoria: category });
+    });
+  });
+
+  // Enlaces con data-filter (si se usan en navegación)
+  document.querySelectorAll("a[data-filter]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const category = link.dataset.filter || "all";
+      applyFilter(category);
+      trackEvent("filtrar_proyectos", { categoria: category });
     });
   });
 
@@ -105,16 +122,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.addEventListener("click", (event) => {
-    const tracked = event.target.closest("[data-track-event]");
-    if (tracked) {
-      trackEvent(tracked.dataset.trackEvent);
-    }
-
     const trigger = event.target.closest(
       ".btn-media[data-media-src], .btn-media[data-template-id]"
     );
     if (trigger) {
       event.preventDefault();
+      if (trigger.dataset.trackEvent) {
+        trackEvent(trigger.dataset.trackEvent);
+      }
       openMediaModal({
         type: trigger.dataset.mediaType,
         src: trigger.dataset.mediaSrc,
@@ -126,6 +141,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (event.target.closest("[data-close-modal]")) {
       closeMediaModal();
+      return;
+    }
+
+    const tracked = event.target.closest("[data-track-event]");
+    if (tracked && !tracked.classList.contains("filter-btn") && !tracked.matches("a[data-filter]")) {
+      trackEvent(tracked.dataset.trackEvent);
     }
   });
 
