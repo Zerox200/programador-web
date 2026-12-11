@@ -1,28 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // --- Seguimiento de eventos (Google Analytics si está activo) ---
+  // --- Registro privado de eventos (Google Analytics 4 cuando esté activo) ---
   function trackEvent(eventName, extra = {}) {
     if (!eventName) return;
     if (typeof window.gtag === "function") {
       window.gtag("event", eventName, extra);
     }
   }
-
-  // --- Contador de visitas en el pie de página ---
-  // Guarda un conteo local por navegador y, si configuras un endpoint JSON propio,
-  // puedes conectarlo aquí sin afectar la interfaz.
-  const visitCounterEl = document.getElementById("visitCounter");
-  function updateVisitCounter() {
-    if (!visitCounterEl) return;
-    try {
-      const storageKey = "zerox200_portfolio_visits";
-      const current = Number(localStorage.getItem(storageKey) || "0") + 1;
-      localStorage.setItem(storageKey, String(current));
-      visitCounterEl.textContent = `Tus visitas en este equipo: ${current}`;
-    } catch (_) {
-      visitCounterEl.textContent = "";
-    }
-  }
-  updateVisitCounter();
 
   // --- Filtros por categoría ---
   const filterButtons = document.querySelectorAll(".filter-btn");
