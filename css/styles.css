@@ -211,6 +211,11 @@ section {
   min-width: 0;
 }
 
+#proyectos,
+#ideas {
+  scroll-margin-top: 76px;
+}
+
 section h2 {
   margin-bottom: 0.45rem;
   color: #e2e8f0;
@@ -251,6 +256,10 @@ section p {
 .card:hover {
   transform: translateY(-3px);
   border-color: #38bdf8;
+}
+
+.card.is-hidden {
+  display: none;
 }
 
 .card-header {
@@ -588,6 +597,13 @@ section p {
 
 .footer a:hover {
   text-decoration: underline;
+}
+
+/* Enfoque visible para teclado y accesibilidad */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
 }
 
 .is-hidden {
