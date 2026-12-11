@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zerox200 — Apps y Proyectos</title>
   <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- =========================================================
+       OPCIONAL: Google Analytics (GA4)
+       Cuando tengas tu ID (ej: G-ABC123XYZ), descomenta este bloque
+       y reemplaza G-XXXXXXXXXX por tu ID real.
+       ========================================================= -->
+  <!--
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
 </head>
 <body>
   <header class="topbar">
@@ -72,10 +87,11 @@
 
           <div class="card-actions">
             <a
-              href="https://zerox200.github.io/micaja-ec/"
+              href="https://zerox200.github.io/micaja-ec/?utm_source=portfolio&utm_medium=card"
               target="_blank"
               rel="noopener noreferrer"
               class="btn-launch"
+              data-track-event="abrir_micaja_ec"
             >
               Abrir app
             </a>
@@ -85,6 +101,7 @@
               data-media-type="image"
               data-media-src="assets/img/control-negocio-preview.png"
               data-media-title="MiCaja EC — Vista general"
+              data-track-event="ver_captura_micaja"
             >
               Ver captura
             </button>
@@ -94,6 +111,7 @@
               data-media-type="video"
               data-media-src="assets/video/control-negocio-demo.mp4"
               data-media-title="MiCaja EC — Demostración"
+              data-track-event="ver_video_micaja"
             >
               Ver video
             </button>
@@ -103,6 +121,7 @@
               data-media-type="details"
               data-template-id="detalles-micaja"
               data-media-title="MiCaja EC — Guía y funcionamiento"
+              data-track-event="ver_detalles_micaja"
             >
               Detalles
             </button>
@@ -281,10 +300,11 @@
 
       <div class="detail-cta">
         <a
-          href="https://zerox200.github.io/micaja-ec/"
+          href="https://zerox200.github.io/micaja-ec/?utm_source=portfolio&utm_medium=modal_details"
           target="_blank"
           rel="noopener noreferrer"
           class="btn primary"
+          data-track-event="abrir_micaja_ec_modal"
         >
           Ir a MiCaja EC
         </a>
@@ -295,6 +315,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <p>Zerox200 — Portafolio de aplicaciones y proyectos.</p>
+      <span id="visitCounter" class="visit-counter" aria-live="polite"></span>
       <a href="https://github.com/Zerox200" target="_blank" rel="noopener noreferrer">
         github.com/Zerox200
       </a>
