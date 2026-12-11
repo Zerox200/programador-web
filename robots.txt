@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zerox200.github.io/programador-web/sitemap.xml
