@@ -357,6 +357,16 @@ section p {
   border-color: #7dd3fc;
 }
 
+.btn-launch--apk {
+  background-color: #34d399;
+  border-color: #34d399;
+}
+
+.btn-launch--apk:hover {
+  background-color: #6ee7b7;
+  border-color: #6ee7b7;
+}
+
 .btn-media {
   background-color: #0b0f17;
   color: #e2e8f0;
