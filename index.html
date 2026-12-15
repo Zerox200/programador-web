@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zerox200 — Apps y Proyectos</title>
-  <meta name="description" content="Portafolio de Zerox200: aplicaciones web y móviles, herramientas digitales, MiCaja EC y proyectos de software en desarrollo." />
+  <meta name="description" content="Portafolio de Zerox200: aplicaciones web y móviles, herramientas digitales, MiCaja EC, CHARVIS 1.0 y proyectos de software en desarrollo." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://zerox200.github.io/programador-web/" />
 
@@ -15,7 +15,6 @@
   <meta property="og:url" content="https://zerox200.github.io/programador-web/" />
   <link rel="stylesheet" href="css/styles.css" />
 
-
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-B6334VTB8D"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -23,7 +22,6 @@
     gtag('js', new Date());
     gtag('config', 'G-B6334VTB8D');
   </script>
-
 </head>
 <body>
   <header class="topbar">
@@ -141,13 +139,13 @@
 
         <article class="card" data-category="mobile">
           <div class="card-header">
-            <span class="badge mobile">Móvil</span>
-            <span class="status">En desarrollo</span>
+            <span class="badge mobile">Móvil · Android</span>
+            <span class="status">Versión 1.0</span>
           </div>
-          <h3>CHARVIS — Asistente por Voz</h3>
+          <h3>CHARVIS 1.0 — Tu asistente de voz para trabajar sin soltar las herramientas</h3>
           <p>
-            Aplicación nativa para Android diseñada para dictar reportes operativos y
-            notas rápidas manos libres hacia WhatsApp.
+            Dicta tus actividades, organiza tareas, notas o reportes en segundos y
+            envíalos ordenados por WhatsApp con un toque o usando solo tu voz.
           </p>
 
           <div class="card-actions">
@@ -157,14 +155,51 @@
               class="btn-launch btn-launch--apk"
               data-track-event="descargar_charvis_v1"
             >
-              Descargar APK v1.0
+              Descargar APK (Versión 1.0)
             </a>
+            <button
+              type="button"
+              class="btn-media"
+              data-media-type="image"
+              data-media-src=""
+              data-media-title="CHARVIS 1.0 — Vista general"
+              data-track-event="ver_captura_charvis"
+              disabled
+              aria-disabled="true"
+              title="Captura pendiente de agregar"
+            >
+              Ver captura
+            </button>
+            <button
+              type="button"
+              class="btn-media"
+              data-media-type="video"
+              data-media-src=""
+              data-media-title="CHARVIS 1.0 — Demostración"
+              data-track-event="ver_video_charvis"
+              disabled
+              aria-disabled="true"
+              title="Video pendiente de agregar"
+            >
+              Ver video
+            </button>
+            <button
+              type="button"
+              class="btn-media btn-details"
+              data-media-type="details"
+              data-template-id="detalles-charvis"
+              data-media-title="CHARVIS 1.0 — Guía, comandos e instalación"
+              data-track-event="ver_detalles_charvis"
+            >
+              Detalles
+            </button>
           </div>
 
           <div class="tech-list">
-            <span>Android Studio</span>
+            <span>Android</span>
             <span>Kotlin / Java</span>
             <span>Reconocimiento de Voz</span>
+            <span>WhatsApp</span>
           </div>
         </article>
       </div>
@@ -323,6 +358,139 @@
           data-track-event="abrir_micaja_ec_modal"
         >
           Ir a MiCaja EC
+        </a>
+      </div>
+    </div>
+  </template>
+
+  <!-- Contenido detallado de CHARVIS 1.0 para el modal -->
+  <template id="detalles-charvis">
+    <div class="modal-details">
+      <div class="detail-block">
+        <h4>¿Qué es CHARVIS?</h4>
+        <p>
+          <strong>CHARVIS</strong> es una aplicación móvil para Android creada para
+          agilizar el registro diario de actividades en talleres, campo, mantenimiento
+          y negocios operativos. En lugar de perder tiempo escribiendo mensajes largos
+          con las manos ocupadas o sucias, dictas lo que vas haciendo, la app lo ordena
+          automáticamente en una lista numerada y lo deja listo para guardar o enviar a
+          tu supervisor o equipo por WhatsApp.
+        </p>
+      </div>
+
+      <div class="detail-block">
+        <h4>¿Cómo funciona en 3 pasos?</h4>
+        <ol>
+          <li>
+            <strong>Habla o activa manos libres:</strong> presiona el botón principal o di
+            <em>"Activar"</em> / <em>"Manos libre"</em> / <em>"Manos libres"</em> para
+            dictar cada actividad sin tocar el teléfono.
+          </li>
+          <li>
+            <strong>Organiza y corrige por voz:</strong> CHARVIS numera cada punto en
+            pantalla, permite borrar o corregir ítems hablando y clasifica tu lista como
+            <strong>Tarea</strong>, <strong>Nota</strong> o <strong>Reporte</strong>.
+          </li>
+          <li>
+            <strong>Envía por WhatsApp al instante:</strong> elige un contacto guardado
+            (hasta 5 contactos rápidos) o escribe un número y envía el reporte limpio con
+            fecha y hora incluidas.
+          </li>
+        </ol>
+      </div>
+
+      <div class="detail-block">
+        <h4>Palabras y comandos clave de voz</h4>
+        <p>
+          <em>Nota: Habla con claridad y con palabras cortas para que el reconocimiento de voz capte mejor cada instrucción.</em>
+        </p>
+        <div class="detail-table-wrap">
+          <table class="detail-table">
+            <thead>
+              <tr>
+                <th>Acción</th>
+                <th>Comandos de voz disponibles</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Activar manos libres</strong></td>
+                <td>"Activar", "Manos libre" o "Manos libres".</td>
+              </tr>
+              <tr>
+                <td><strong>Suspender o pausar</strong></td>
+                <td>"Suspender", "Desactivar", "Pausar" o "Dormir".</td>
+              </tr>
+              <tr>
+                <td><strong>Cerrar dictado</strong></td>
+                <td>"Listo", "Guardar", "Finalizar", "Terminé" o "Eso es todo".</td>
+              </tr>
+              <tr>
+                <td><strong>Clasificar lo dictado</strong></td>
+                <td>"Tarea", "Nota" o "Reporte" (también "Guardar en tarea / nota / reporte").</td>
+              </tr>
+              <tr>
+                <td><strong>Borrar el último ítem</strong></td>
+                <td>"Borrar último", "Eliminar último", "Quitar último" o "Deshacer".</td>
+              </tr>
+              <tr>
+                <td><strong>Borrar un número específico</strong></td>
+                <td>"Eliminar [número]", "Borrar [número]" o "Quitar [número]".</td>
+              </tr>
+              <tr>
+                <td><strong>Corregir el último ítem</strong></td>
+                <td>"Corregir...", "Cambiar último..." o "Reemplazar último...".</td>
+              </tr>
+              <tr>
+                <td><strong>Vaciar la lista</strong></td>
+                <td>"Borrar todo" o "Limpiar lista".</td>
+              </tr>
+              <tr>
+                <td><strong>Confirmar envío</strong></td>
+                <td>"Sí", "Enviar" o "Dale".</td>
+              </tr>
+              <tr>
+                <td><strong>No enviar / cancelar</strong></td>
+                <td>"No", "No gracias" o "Cancelar".</td>
+              </tr>
+              <tr>
+                <td><strong>Elegir destinatario</strong></td>
+                <td>Di el nombre de uno de tus contactos guardados o su posición del 1 al 5 (por ejemplo, "uno", "dos", "primero", "segundo").</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <h4>Características destacadas</h4>
+        <ul>
+          <li><strong>Dictado inteligente y manos libres:</strong> controla la captura por comandos de voz sin detener tu trabajo.</li>
+          <li><strong>Edición rápida sin teclado:</strong> borra el último punto, elimina un número específico o corrige lo dictado con comandos simples.</li>
+          <li><strong>Clasificación inmediata:</strong> separa tus pendientes en Tareas, Notas o Reportes con historial reciente en pantalla.</li>
+          <li><strong>Envío directo a WhatsApp:</strong> genera reportes ordenados con fecha y hora listos para compartir con tu jefe o equipo.</li>
+          <li><strong>Interfaz oscura de alto contraste:</strong> diseñada para leerse rápido y usarse cómodamente con una sola mano.</li>
+        </ul>
+      </div>
+
+      <div class="detail-block">
+        <h4>Requisitos e instalación</h4>
+        <ul>
+          <li><strong>Sistema operativo:</strong> Android (compatible con la mayoría de smartphones Android actuales).</li>
+          <li><strong>Permisos necesarios:</strong> Micrófono (para reconocimiento de voz) y acceso a internet para abrir WhatsApp.</li>
+          <li><strong>Servicios recomendados:</strong> tener activo el reconocimiento de voz y síntesis de voz de Google en Español.</li>
+          <li><strong>Cómo instalar el APK:</strong> descarga el archivo <code>.apk</code> (~2.4 MB)[cite: 8], habilita <em>"Instalar aplicaciones de orígenes desconocidos"</em> en los ajustes de tu teléfono cuando Android lo solicite, instala la app, concede el permiso de micrófono y registra tus contactos en el ícono de Ajustes (engrane).</li>
+        </ul>
+      </div>
+
+      <div class="detail-cta">
+        <a
+          href="https://github.com/Zerox200/charvis/releases/download/v1.0/charvis-v1.0.apk"
+          download="charvis-v1.0.apk"
+          class="btn primary"
+          data-track-event="descargar_charvis_v1_modal"
+        >
+          Descargar APK (Versión 1.0)
         </a>
       </div>
     </div>
