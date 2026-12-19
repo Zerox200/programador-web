@@ -35,12 +35,13 @@
 
     .charvis-carousel {
       margin: 10px 0 12px;
+      padding: 0 22px;
     }
 
     .carousel-stage {
       position: relative;
       border-radius: 10px;
-      overflow: hidden;
+      overflow: visible;
       background: #0b0f17;
       border: 1px solid rgba(255, 255, 255, 0.08);
       aspect-ratio: 9 / 16;
@@ -55,6 +56,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      border-radius: 10px;
       display: block;
     }
 
@@ -66,14 +68,15 @@
       height: 28px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(11, 15, 23, 0.72);
+      background: rgba(11, 15, 23, 0.9);
       color: #f8fafc;
       font-size: 17px;
       line-height: 1;
       cursor: pointer;
       display: grid;
       place-items: center;
-      opacity: 0.85;
+      opacity: 0.9;
+      z-index: 2;
       transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
 
@@ -85,11 +88,11 @@
     }
 
     .carousel-nav.prev {
-      left: 6px;
+      left: -14px;
     }
 
     .carousel-nav.next {
-      right: 6px;
+      right: -14px;
     }
 
     .carousel-counter {
@@ -100,13 +103,13 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
-      background: rgba(11, 15, 23, 0.78);
+      background: rgba(11, 15, 23, 0.85);
       color: #e2e8f0;
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .carousel-caption {
-      margin: 6px 0 8px;
+      margin: 8px 0 8px;
       font-size: 12px;
       color: #cbd5e1;
       text-align: center;
@@ -137,13 +140,14 @@
       background: #4ade80;
     }
 
-    /* Flechas compactas dentro del modal de imagen sin estirar alto */
+    /* Flechas separadas a los lados dentro del modal de imagen */
     .modal-img-stage {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
+      padding: 0 48px;
     }
 
     .modal-img-stage img {
@@ -162,7 +166,7 @@
       height: 38px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(11, 15, 23, 0.75);
+      background: rgba(11, 15, 23, 0.85);
       color: #ffffff;
       font-size: 22px;
       line-height: 1;
@@ -179,11 +183,11 @@
     }
 
     .modal-arrow.prev {
-      left: 10px;
+      left: 6px;
     }
 
     .modal-arrow.next {
-      right: 10px;
+      right: 6px;
     }
   </style>
 
@@ -404,7 +408,7 @@
             por WhatsApp.
           </p>
 
-          <!-- Carrusel compacto con flechas laterales discretas -->
+          <!-- Carrusel compacto con burbujas separadas a los lados -->
           <div class="charvis-carousel" data-carousel>
             <div class="carousel-stage">
               <img
