@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
     index: idx,
     src: dot.dataset.src || "",
     title: dot.dataset.title || `CHARVIS 1.0 (${idx + 1}/${charvisDots.length})`,
-    caption: dot.dataset.caption || `${idx + 1} / ${charvisDots.length}`,
+    caption: dot.dataset.caption || "",
   }));
 
   let currentIndex = 0;
