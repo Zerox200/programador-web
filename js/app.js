@@ -64,6 +64,64 @@ document.addEventListener("DOMContentLoaded", () => {
 
   applyFilter("all");
 
+  // --- Carrusel de capturas dentro de la tarjeta de CHARVIS ---
+  const carousel = document.querySelector("[data-carousel]");
+  if (carousel) {
+    const imgEl = carousel.querySelector(".carousel-img");
+    const captionEl = carousel.querySelector("[data-carousel-caption]");
+    const counterEl = carousel.querySelector("[data-carousel-counter]");
+    const dots = Array.from(carousel.querySelectorAll(".carousel-dot"));
+    const prevBtn = carousel.querySelector("[data-carousel-prev]");
+    const nextBtn = carousel.querySelector("[data-carousel-next]");
+    const expandBtn = document.querySelector("[data-charvis-open-current]");
+
+    let currentIndex = 0;
+
+    function renderSlide(index, shouldTrack = false) {
+      const total = dots.length;
+      if (!total || !imgEl) return;
+
+      currentIndex = (index + total) % total;
+      const activeDot = dots[currentIndex];
+
+      const src = activeDot.dataset.src || "";
+      const title = activeDot.dataset.title || `CHARVIS 1.0 (${currentIndex + 1}/${total})`;
+      const caption = activeDot.dataset.caption || `${currentIndex + 1} / ${total}`;
+
+      imgEl.src = src;
+      imgEl.alt = title;
+      if (captionEl) captionEl.textContent = caption;
+      if (counterEl) counterEl.textContent = `${currentIndex + 1} / ${total}`;
+
+      dots.forEach((dot, idx) => {
+        const isSelected = idx === currentIndex;
+        dot.classList.toggle("active", isSelected);
+        dot.setAttribute("aria-selected", String(isSelected));
+      });
+
+      if (expandBtn) {
+        expandBtn.dataset.mediaSrc = src;
+        expandBtn.dataset.mediaTitle = title;
+      }
+
+      if (shouldTrack) {
+        trackEvent("cambiar_captura_charvis", {
+          captura_numero: currentIndex + 1,
+          captura_src: src,
+        });
+      }
+    }
+
+    prevBtn?.addEventListener("click", () => renderSlide(currentIndex - 1, true));
+    nextBtn?.addEventListener("click", () => renderSlide(currentIndex + 1, true));
+
+    dots.forEach((dot, idx) => {
+      dot.addEventListener("click", () => renderSlide(idx, true));
+    });
+
+    renderSlide(0, false);
+  }
+
   // --- Visor Modal de Imágenes, Videos y Detalles ---
   const modal = document.getElementById("mediaModal");
   const modalTitle = document.getElementById("mediaModalTitle");
