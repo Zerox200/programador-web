@@ -136,49 +136,37 @@ document.addEventListener("DOMContentLoaded", () => {
     modalBody.innerHTML = "";
     modalBody.classList.remove("is-details-view");
 
-    const wrapper = document.createElement("div");
-    wrapper.className = "modal-gallery-viewer";
-    wrapper.style.cssText =
-      "display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;";
+    const stage = document.createElement("div");
+    stage.className = "modal-img-stage";
 
     const img = document.createElement("img");
     img.src = item.src;
     img.alt = item.title || "Captura de proyecto";
-    img.style.cssText = "max-height:72vh;width:auto;max-width:100%;border-radius:10px;";
-
-    const controls = document.createElement("div");
-    controls.style.cssText =
-      "display:flex;align-items:center;justify-content:center;gap:14px;width:100%;padding-top:4px;";
 
     const prevModalBtn = document.createElement("button");
     prevModalBtn.type = "button";
-    prevModalBtn.className = "btn secondary";
-    prevModalBtn.textContent = "‹ Anterior";
+    prevModalBtn.className = "modal-arrow prev";
+    prevModalBtn.setAttribute("aria-label", "Captura anterior");
+    prevModalBtn.innerHTML = "&lsaquo;";
     prevModalBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       renderModalImageWithGallery(galleryList, modalGalleryIndex - 1);
     });
 
-    const counterSpan = document.createElement("span");
-    counterSpan.textContent = `${modalGalleryIndex + 1} / ${total}`;
-    counterSpan.style.cssText = "font-size:14px;font-weight:600;color:#e2e8f0;";
-
     const nextModalBtn = document.createElement("button");
     nextModalBtn.type = "button";
-    nextModalBtn.className = "btn secondary";
-    nextModalBtn.textContent = "Siguiente ›";
+    nextModalBtn.className = "modal-arrow next";
+    nextModalBtn.setAttribute("aria-label", "Siguiente captura");
+    nextModalBtn.innerHTML = "&rsaquo;";
     nextModalBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       renderModalImageWithGallery(galleryList, modalGalleryIndex + 1);
     });
 
-    controls.appendChild(prevModalBtn);
-    controls.appendChild(counterSpan);
-    controls.appendChild(nextModalBtn);
-
-    wrapper.appendChild(img);
-    wrapper.appendChild(controls);
-    modalBody.appendChild(wrapper);
+    stage.appendChild(img);
+    stage.appendChild(prevModalBtn);
+    stage.appendChild(nextModalBtn);
+    modalBody.appendChild(stage);
 
     if (galleryList === charvisSlides) {
       renderSlide(modalGalleryIndex, false);

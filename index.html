@@ -16,19 +16,35 @@
   <link rel="stylesheet" href="css/styles.css" />
 
   <style>
-    /* Carrusel limpio dentro de la tarjeta de CHARVIS (controles debajo de la imagen) */
+    /* Tarjeta y carrusel compactos para CHARVIS 1.0 */
+    .card[data-category="mobile"] {
+      padding: 16px;
+    }
+
+    .card[data-category="mobile"] h3 {
+      font-size: 1rem;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .card[data-category="mobile"] > p {
+      font-size: 0.86rem;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
     .charvis-carousel {
-      margin: 14px 0 16px;
+      margin: 10px 0 12px;
     }
 
     .carousel-stage {
       position: relative;
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
       background: #0b0f17;
       border: 1px solid rgba(255, 255, 255, 0.08);
       aspect-ratio: 9 / 16;
-      max-height: 340px;
+      max-height: 245px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -42,58 +58,72 @@
       display: block;
     }
 
-    .carousel-caption {
-      margin: 8px 0 8px;
-      font-size: 13px;
-      color: #cbd5e1;
-      text-align: center;
-    }
-
-    .carousel-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
     .carousel-nav {
-      padding: 5px 11px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(30, 41, 59, 0.9);
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(11, 15, 23, 0.72);
       color: #f8fafc;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 17px;
+      line-height: 1;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      display: grid;
+      place-items: center;
+      opacity: 0.85;
+      transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
 
     .carousel-nav:hover {
+      opacity: 1;
       background: #22c55e;
       color: #07110a;
       border-color: #22c55e;
     }
 
+    .carousel-nav.prev {
+      left: 6px;
+    }
+
+    .carousel-nav.next {
+      right: 6px;
+    }
+
     .carousel-counter {
-      padding: 2px 8px;
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      padding: 2px 7px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(11, 15, 23, 0.78);
       color: #e2e8f0;
       border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .carousel-caption {
+      margin: 6px 0 8px;
+      font-size: 12px;
+      color: #cbd5e1;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .carousel-dots {
       display: flex;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .carousel-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       padding: 0;
       border-radius: 999px;
       border: none;
@@ -103,8 +133,57 @@
     }
 
     .carousel-dot.active {
-      width: 22px;
+      width: 18px;
       background: #4ade80;
+    }
+
+    /* Flechas compactas dentro del modal de imagen sin estirar alto */
+    .modal-img-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .modal-img-stage img {
+      max-height: 76vh;
+      width: auto;
+      max-width: 100%;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .modal-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(11, 15, 23, 0.75);
+      color: #ffffff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-arrow:hover {
+      background: #22c55e;
+      color: #07110a;
+      border-color: #22c55e;
+    }
+
+    .modal-arrow.prev {
+      left: 10px;
+    }
+
+    .modal-arrow.next {
+      right: 10px;
     }
   </style>
 
@@ -319,47 +398,44 @@
             <span class="badge mobile">Móvil · Android</span>
             <span class="status">Versión 1.0</span>
           </div>
-          <h3>CHARVIS 1.0 — Tu asistente de voz para trabajar sin soltar las herramientas</h3>
+          <h3>CHARVIS 1.0 — Asistente de voz</h3>
           <p>
-            Dicta tus actividades, organiza tareas, notas o reportes en segundos y
-            envíalos ordenados por WhatsApp con un toque o usando solo tu voz.
+            Dicta tareas, notas o reportes sin tocar el teclado y envíalos ordenados
+            por WhatsApp.
           </p>
 
-          <!-- Carrusel limpio de 6 capturas -->
+          <!-- Carrusel compacto con flechas laterales discretas -->
           <div class="charvis-carousel" data-carousel>
             <div class="carousel-stage">
               <img
                 src="assets/img/charvis-1-app.jpeg"
                 alt="CHARVIS 1.0 — Pantalla principal de la app"
-                data-caption="1 / 6 · Pantalla principal de la app"
+                data-caption="1 / 6 · Pantalla principal"
                 class="carousel-img"
                 loading="lazy"
               />
-            </div>
-
-            <p class="carousel-caption" data-carousel-caption>
-              1 / 6 · Pantalla principal de la app
-            </p>
-
-            <div class="carousel-controls">
               <button
                 type="button"
                 class="carousel-nav prev"
                 data-carousel-prev
                 aria-label="Captura anterior"
               >
-                &lsaquo; Anterior
+                &lsaquo;
               </button>
-              <span class="carousel-counter" data-carousel-counter>1 / 6</span>
               <button
                 type="button"
                 class="carousel-nav next"
                 data-carousel-next
                 aria-label="Siguiente captura"
               >
-                Siguiente &rsaquo;
+                &rsaquo;
               </button>
+              <span class="carousel-counter" data-carousel-counter>1 / 6</span>
             </div>
+
+            <p class="carousel-caption" data-carousel-caption>
+              1 / 6 · Pantalla principal
+            </p>
 
             <div class="carousel-dots" role="tablist" aria-label="Seleccionar captura de CHARVIS">
               <button
@@ -367,8 +443,8 @@
                 class="carousel-dot active"
                 data-index="0"
                 data-src="assets/img/charvis-1-app.jpeg"
-                data-title="CHARVIS 1.0 (1/6) — Pantalla principal de la app"
-                data-caption="1 / 6 · Pantalla principal de la app"
+                data-title="CHARVIS 1.0 (1/6) — Pantalla principal"
+                data-caption="1 / 6 · Pantalla principal"
                 aria-label="Ir a captura 1"
                 aria-selected="true"
               ></button>
@@ -377,8 +453,8 @@
                 class="carousel-dot"
                 data-index="1"
                 data-src="assets/img/charvis-2-activando.jpeg"
-                data-title="CHARVIS 1.0 (2/6) — Activando dictado por voz"
-                data-caption="2 / 6 · Activando dictado por voz"
+                data-title="CHARVIS 1.0 (2/6) — Dictado por voz"
+                data-caption="2 / 6 · Dictado por voz"
                 aria-label="Ir a captura 2"
                 aria-selected="false"
               ></button>
@@ -387,8 +463,8 @@
                 class="carousel-dot"
                 data-index="2"
                 data-src="assets/img/charvis-3-registro-voz.jpeg"
-                data-title="CHARVIS 1.0 (3/6) — Registro de ítems por voz"
-                data-caption="3 / 6 · Registro de ítems por voz"
+                data-title="CHARVIS 1.0 (3/6) — Registro de ítems"
+                data-caption="3 / 6 · Registro de ítems"
                 aria-label="Ir a captura 3"
                 aria-selected="false"
               ></button>
@@ -397,8 +473,8 @@
                 class="carousel-dot"
                 data-index="3"
                 data-src="assets/img/charvis-4-cambiando-item.jpeg"
-                data-title="CHARVIS 1.0 (4/6) — Corrigiendo o cambiando un ítem"
-                data-caption="4 / 6 · Corrigiendo o cambiando un ítem"
+                data-title="CHARVIS 1.0 (4/6) — Corregir ítem"
+                data-caption="4 / 6 · Corregir ítem"
                 aria-label="Ir a captura 4"
                 aria-selected="false"
               ></button>
@@ -407,8 +483,8 @@
                 class="carousel-dot"
                 data-index="4"
                 data-src="assets/img/charvis-5-eliminando-item.jpeg"
-                data-title="CHARVIS 1.0 (5/6) — Eliminando un ítem por voz"
-                data-caption="5 / 6 · Eliminando un ítem por voz"
+                data-title="CHARVIS 1.0 (5/6) — Eliminar ítem"
+                data-caption="5 / 6 · Eliminar ítem"
                 aria-label="Ir a captura 5"
                 aria-selected="false"
               ></button>
@@ -417,8 +493,8 @@
                 class="carousel-dot"
                 data-index="5"
                 data-src="assets/img/charvis-6-whatsapp.jpeg"
-                data-title="CHARVIS 1.0 (6/6) — Enviando reporte por WhatsApp"
-                data-caption="6 / 6 · Enviando reporte por WhatsApp"
+                data-title="CHARVIS 1.0 (6/6) — Envío por WhatsApp"
+                data-caption="6 / 6 · Envío por WhatsApp"
                 aria-label="Ir a captura 6"
                 aria-selected="false"
               ></button>
@@ -432,25 +508,25 @@
               class="btn-launch btn-launch--apk"
               data-track-event="descargar_charvis_v1"
             >
-              Descargar APK (Versión 1.0)
+              Descargar APK
             </a>
             <button
               type="button"
               class="btn-media"
               data-media-type="image"
               data-media-src="assets/img/charvis-1-app.jpeg"
-              data-media-title="CHARVIS 1.0 (1/6) — Pantalla principal de la app"
+              data-media-title="CHARVIS 1.0 (1/6) — Pantalla principal"
               data-charvis-open-current
               data-track-event="ver_captura_charvis"
             >
-              Ampliar captura
+              Ampliar
             </button>
             <button
               type="button"
               class="btn-media"
               data-media-type="video"
               data-media-src="assets/video/charvis-demo.mp4"
-              data-media-title="CHARVIS 1.0 — Video demostración (charvis-demo.mp4)"
+              data-media-title="CHARVIS 1.0 — Video demostración"
               data-track-event="ver_video_charvis"
             >
               Ver video
@@ -469,8 +545,7 @@
 
           <div class="tech-list">
             <span>Android</span>
-            <span>Kotlin / Java</span>
-            <span>Reconocimiento de Voz</span>
+            <span>Voz</span>
             <span>WhatsApp</span>
           </div>
         </article>
