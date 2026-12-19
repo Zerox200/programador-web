@@ -53,7 +53,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Enlaces con data-filter (si se usan en navegación)
   document.querySelectorAll("a[data-filter]").forEach((link) => {
     link.addEventListener("click", () => {
       const category = link.dataset.filter || "all";
@@ -64,53 +63,59 @@ document.addEventListener("DOMContentLoaded", () => {
 
   applyFilter("all");
 
-  // --- Carrusel de capturas dentro de la tarjeta de CHARVIS ---
+  // --- Galería / Carrusel de CHARVIS 1.0 ---
   const carousel = document.querySelector("[data-carousel]");
+  const charvisDots = carousel ? Array.from(carousel.querySelectorAll(".carousel-dot")) : [];
+  const charvisSlides = charvisDots.map((dot, idx) => ({
+    index: idx,
+    src: dot.dataset.src || "",
+    title: dot.dataset.title || `CHARVIS 1.0 (${idx + 1}/${charvisDots.length})`,
+    caption: dot.dataset.caption || `${idx + 1} / ${charvisDots.length}`,
+  }));
+
   let currentIndex = 0;
+  let modalGalleryList = null;
+  let modalGalleryIndex = 0;
 
   function renderSlide(index, shouldTrack = false) {
-    if (!carousel) return;
+    if (!carousel || !charvisSlides.length) return;
+
     const imgEl = carousel.querySelector(".carousel-img");
     const captionEl = carousel.querySelector("[data-carousel-caption]");
     const counterEl = carousel.querySelector("[data-carousel-counter]");
-    const dots = Array.from(carousel.querySelectorAll(".carousel-dot"));
     const expandBtn = document.querySelector("[data-charvis-open-current]");
 
-    const total = dots.length;
-    if (!total || !imgEl) return;
-
+    const total = charvisSlides.length;
     currentIndex = ((index % total) + total) % total;
-    const activeDot = dots[currentIndex];
+    const activeSlide = charvisSlides[currentIndex];
 
-    const src = activeDot.dataset.src || "";
-    const title = activeDot.dataset.title || `CHARVIS 1.0 (${currentIndex + 1}/${total})`;
-    const caption = activeDot.dataset.caption || `${currentIndex + 1} / ${total}`;
-
-    imgEl.src = src;
-    imgEl.alt = title;
-    if (captionEl) captionEl.textContent = caption;
+    if (imgEl) {
+      imgEl.src = activeSlide.src;
+      imgEl.alt = activeSlide.title;
+    }
+    if (captionEl) captionEl.textContent = activeSlide.caption;
     if (counterEl) counterEl.textContent = `${currentIndex + 1} / ${total}`;
 
-    dots.forEach((dot, idx) => {
+    charvisDots.forEach((dot, idx) => {
       const isSelected = idx === currentIndex;
       dot.classList.toggle("active", isSelected);
       dot.setAttribute("aria-selected", String(isSelected));
     });
 
     if (expandBtn) {
-      expandBtn.dataset.mediaSrc = src;
-      expandBtn.dataset.mediaTitle = title;
+      expandBtn.dataset.mediaSrc = activeSlide.src;
+      expandBtn.dataset.mediaTitle = activeSlide.title;
     }
 
     if (shouldTrack) {
       trackEvent("cambiar_captura_charvis", {
         captura_numero: currentIndex + 1,
-        captura_src: src,
+        captura_src: activeSlide.src,
       });
     }
   }
 
-  if (carousel) {
+  if (carousel && charvisSlides.length) {
     renderSlide(0, false);
   }
 
@@ -120,9 +125,70 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalBody = document.getElementById("mediaModalBody");
   const modalClose = document.getElementById("mediaModalClose");
 
-  function openMediaModal({ type, src, templateId, title }) {
+  function renderModalImageWithGallery(galleryList, idx) {
+    if (!modal || !modalBody || !galleryList || !galleryList.length) return;
+
+    const total = galleryList.length;
+    modalGalleryIndex = ((idx % total) + total) % total;
+    const item = galleryList[modalGalleryIndex];
+
+    modalTitle.textContent = item.title || `Vista previa (${modalGalleryIndex + 1}/${total})`;
+    modalBody.innerHTML = "";
+    modalBody.classList.remove("is-details-view");
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "modal-gallery-viewer";
+    wrapper.style.cssText =
+      "display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;";
+
+    const img = document.createElement("img");
+    img.src = item.src;
+    img.alt = item.title || "Captura de proyecto";
+    img.style.cssText = "max-height:72vh;width:auto;max-width:100%;border-radius:10px;";
+
+    const controls = document.createElement("div");
+    controls.style.cssText =
+      "display:flex;align-items:center;justify-content:center;gap:14px;width:100%;padding-top:4px;";
+
+    const prevModalBtn = document.createElement("button");
+    prevModalBtn.type = "button";
+    prevModalBtn.className = "btn secondary";
+    prevModalBtn.textContent = "‹ Anterior";
+    prevModalBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      renderModalImageWithGallery(galleryList, modalGalleryIndex - 1);
+    });
+
+    const counterSpan = document.createElement("span");
+    counterSpan.textContent = `${modalGalleryIndex + 1} / ${total}`;
+    counterSpan.style.cssText = "font-size:14px;font-weight:600;color:#e2e8f0;";
+
+    const nextModalBtn = document.createElement("button");
+    nextModalBtn.type = "button";
+    nextModalBtn.className = "btn secondary";
+    nextModalBtn.textContent = "Siguiente ›";
+    nextModalBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      renderModalImageWithGallery(galleryList, modalGalleryIndex + 1);
+    });
+
+    controls.appendChild(prevModalBtn);
+    controls.appendChild(counterSpan);
+    controls.appendChild(nextModalBtn);
+
+    wrapper.appendChild(img);
+    wrapper.appendChild(controls);
+    modalBody.appendChild(wrapper);
+
+    if (galleryList === charvisSlides) {
+      renderSlide(modalGalleryIndex, false);
+    }
+  }
+
+  function openMediaModal({ type, src, templateId, title, isCharvisImage = false }) {
     if (!modal || !modalBody) return;
 
+    modalGalleryList = null;
     modalTitle.textContent = title || "Vista previa";
     modalBody.innerHTML = "";
     modalBody.classList.remove("is-details-view");
@@ -142,10 +208,17 @@ document.addEventListener("DOMContentLoaded", () => {
       video.setAttribute("playsinline", "");
       modalBody.appendChild(video);
     } else if (src) {
-      const img = document.createElement("img");
-      img.src = src;
-      img.alt = title || "Captura de proyecto";
-      modalBody.appendChild(img);
+      if (isCharvisImage && charvisSlides.length > 0) {
+        const foundIdx = charvisSlides.findIndex((s) => s.src === src);
+        const startIdx = foundIdx >= 0 ? foundIdx : currentIndex;
+        modalGalleryList = charvisSlides;
+        renderModalImageWithGallery(charvisSlides, startIdx);
+      } else {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = title || "Captura de proyecto";
+        modalBody.appendChild(img);
+      }
     } else {
       return;
     }
@@ -164,6 +237,7 @@ document.addEventListener("DOMContentLoaded", () => {
       activeVideo.removeAttribute("src");
     }
 
+    modalGalleryList = null;
     modalBody.innerHTML = "";
     modalBody.classList.remove("is-details-view");
     modal.classList.remove("is-open");
@@ -172,7 +246,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.addEventListener("click", (event) => {
-    // Flecha anterior del carrusel
     const prevTrigger = event.target.closest("[data-carousel-prev]");
     if (prevTrigger) {
       event.preventDefault();
@@ -180,7 +253,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Flecha siguiente del carrusel
     const nextTrigger = event.target.closest("[data-carousel-next]");
     if (nextTrigger) {
       event.preventDefault();
@@ -188,19 +260,16 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Puntos indicadores del carrusel
     const dotTrigger = event.target.closest(".carousel-dot");
     if (dotTrigger && carousel) {
       event.preventDefault();
-      const dots = Array.from(carousel.querySelectorAll(".carousel-dot"));
-      const idx = dots.indexOf(dotTrigger);
+      const idx = charvisDots.indexOf(dotTrigger);
       if (idx !== -1) {
         renderSlide(idx, true);
       }
       return;
     }
 
-    // Botones de abrir modal (imágenes, videos, detalles)
     const trigger = event.target.closest(
       ".btn-media[data-media-src], .btn-media[data-template-id]"
     );
@@ -209,11 +278,16 @@ document.addEventListener("DOMContentLoaded", () => {
       if (trigger.dataset.trackEvent) {
         trackEvent(trigger.dataset.trackEvent);
       }
+      const isCharvisImage =
+        trigger.hasAttribute("data-charvis-open-current") ||
+        (trigger.dataset.mediaSrc || "").includes("charvis-");
+
       openMediaModal({
         type: trigger.dataset.mediaType,
         src: trigger.dataset.mediaSrc,
         templateId: trigger.dataset.templateId,
         title: trigger.dataset.mediaTitle,
+        isCharvisImage,
       });
       return;
     }
@@ -224,7 +298,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const tracked = event.target.closest("[data-track-event]");
-    if (tracked && !tracked.classList.contains("filter-btn") && !tracked.matches("a[data-filter]")) {
+    if (
+      tracked &&
+      !tracked.classList.contains("filter-btn") &&
+      !tracked.matches("a[data-filter]")
+    ) {
       trackEvent(tracked.dataset.trackEvent);
     }
   });
@@ -234,8 +312,18 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && modal && modal.classList.contains("is-open")) {
+    if (!modal || !modal.classList.contains("is-open")) return;
+
+    if (event.key === "Escape") {
       closeMediaModal();
+    } else if (modalGalleryList && modalGalleryList.length > 1) {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        renderModalImageWithGallery(modalGalleryList, modalGalleryIndex - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        renderModalImageWithGallery(modalGalleryList, modalGalleryIndex + 1);
+      }
     }
   });
 });
