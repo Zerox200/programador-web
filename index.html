@@ -18,386 +18,6 @@
   <meta property="og:url" content="https://zerox200.github.io/programador-web/" />
   <link rel="stylesheet" href="css/styles.css" />
 
-  <style>
-    /* Logo en la barra superior */
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
-
-    .brand-logo {
-      height: 38px;
-      width: auto;
-      display: block;
-      object-fit: contain;
-    }
-
-    @media (max-width: 600px) {
-      .brand-logo {
-        height: 32px;
-      }
-    }
-
-    /* Mejora general de cuadrícula y presentación de tarjetas */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    .card {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      padding: 20px;
-      border-radius: 16px;
-      background: linear-gradient(180deg, rgba(17, 24, 39, 0.94) 0%, rgba(11, 15, 23, 0.98) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      min-width: 0;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(56, 189, 248, 0.36);
-      box-shadow: 0 14px 34px rgba(2, 132, 199, 0.12);
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .card-title-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 8px;
-    }
-
-    .card-logo {
-      width: 28px;
-      height: 28px;
-      flex-shrink: 0;
-      border-radius: 7px;
-      object-fit: contain;
-      background: rgba(15, 23, 42, 0.85);
-      padding: 2px;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-    }
-
-    .card h3 {
-      font-size: 1.08rem;
-      line-height: 1.35;
-      margin: 0;
-      color: #f8fafc;
-    }
-
-    .card > p {
-      font-size: 0.9rem;
-      line-height: 1.52;
-      color: #cbd5e1;
-      margin: 0 0 14px;
-    }
-
-    .card-media {
-      border-radius: 12px;
-      overflow: hidden;
-      background: #090d14;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      margin-bottom: 14px;
-    }
-
-    .card-media img {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 4px;
-      margin-bottom: 14px;
-    }
-
-    .tech-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(148, 163, 184, 0.1);
-    }
-
-    .tech-list span {
-      font-size: 0.74rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(30, 41, 59, 0.85);
-      color: #bae6fd;
-      border: 1px solid rgba(125, 211, 252, 0.14);
-      white-space: nowrap;
-    }
-
-    /* Carrusel horizontal para capturas de hoja de cálculo y web */
-    .sheet-carousel {
-      margin: 8px 0 12px;
-      padding: 0 18px;
-    }
-
-    .sheet-carousel .carousel-stage {
-      position: relative;
-      border-radius: 10px;
-      overflow: visible;
-      background: #0b0f17;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      aspect-ratio: 16 / 10;
-      max-height: 185px;
-      width: 100%;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .sheet-carousel .carousel-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 10px;
-      display: block;
-    }
-
-    /* Tarjeta y carrusel compactos para CHARVIS 1.0 */
-    .card[data-category="mobile"] {
-      padding: 18px;
-    }
-
-    .card[data-category="mobile"] h3 {
-      font-size: 1.04rem;
-      line-height: 1.35;
-    }
-
-    .card[data-category="mobile"] > p {
-      font-size: 0.88rem;
-      line-height: 1.45;
-      margin-bottom: 10px;
-    }
-
-    .charvis-carousel {
-      margin: 8px 0 12px;
-      padding: 0 22px;
-    }
-
-    .carousel-stage {
-      position: relative;
-      border-radius: 10px;
-      overflow: visible;
-      background: #0b0f17;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      aspect-ratio: 9 / 16;
-      max-height: 245px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .carousel-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 10px;
-      display: block;
-    }
-
-    .carousel-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(11, 15, 23, 0.9);
-      color: #f8fafc;
-      font-size: 17px;
-      line-height: 1;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      opacity: 0.9;
-      z-index: 2;
-      transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
-    }
-
-    .carousel-nav:hover {
-      opacity: 1;
-      background: #22c55e;
-      color: #07110a;
-      border-color: #22c55e;
-    }
-
-    .carousel-nav.prev {
-      left: -14px;
-    }
-
-    .carousel-nav.next {
-      right: -14px;
-    }
-
-    .carousel-counter {
-      position: absolute;
-      bottom: 6px;
-      right: 6px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      background: rgba(11, 15, 23, 0.85);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .carousel-caption {
-      margin: 8px 0 8px;
-      font-size: 12px;
-      color: #cbd5e1;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .carousel-dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .carousel-dot {
-      width: 8px;
-      height: 8px;
-      padding: 0;
-      border-radius: 999px;
-      border: none;
-      background: rgba(148, 163, 184, 0.4);
-      cursor: pointer;
-      transition: width 0.2s ease, background 0.2s ease;
-    }
-
-    .carousel-dot.active {
-      width: 18px;
-      background: #4ade80;
-    }
-
-    /* Flechas separadas a los lados y burbujas dentro del modal de imagen */
-    .modal-gallery-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-    }
-
-    .modal-img-stage {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 0 48px;
-    }
-
-    .modal-img-stage img {
-      max-height: 70vh;
-      width: auto;
-      max-width: 100%;
-      border-radius: 10px;
-      display: block;
-    }
-
-    .modal-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 38px;
-      height: 38px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(11, 15, 23, 0.85);
-      color: #ffffff;
-      font-size: 22px;
-      line-height: 1;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .modal-arrow:hover {
-      background: #22c55e;
-      color: #07110a;
-      border-color: #22c55e;
-    }
-
-    .modal-arrow.prev {
-      left: 6px;
-    }
-
-    .modal-arrow.next {
-      right: 6px;
-    }
-
-    .modal-gallery-meta {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .modal-gallery-caption {
-      margin: 0;
-      font-size: 13px;
-      color: #e2e8f0;
-      text-align: center;
-    }
-
-    .modal-gallery-dots {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .modal-gallery-dot {
-      width: 10px;
-      height: 10px;
-      padding: 0;
-      border-radius: 999px;
-      border: none;
-      background: rgba(148, 163, 184, 0.42);
-      cursor: pointer;
-      transition: width 0.2s ease, background 0.2s ease;
-    }
-
-    .modal-gallery-dot.active {
-      width: 22px;
-      background: #38bdf8;
-    }
-  </style>
-
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-B6334VTB8D"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -954,6 +574,7 @@
                 class="carousel-dot"
                 data-index="5"
                 data-src="assets/img/charvis-6-whatsapp.jpeg"
+                data-fallback-src="assets/img/charvis-6-whatsapp.jpg"
                 data-title="CHARVIS 1.0 (6/6) — Envío por WhatsApp"
                 data-caption="Envío por WhatsApp"
                 aria-label="Ir a captura 6"
@@ -1509,9 +1130,20 @@
           { src: "assets/img/charvis-3-registro-voz.jpeg", title: "CHARVIS 1.0 (3/6) — Registro de ítems", caption: "Registro de ítems" },
           { src: "assets/img/charvis-4-cambiando-item.jpeg", title: "CHARVIS 1.0 (4/6) — Corregir ítem", caption: "Corregir ítem" },
           { src: "assets/img/charvis-5-eliminando-item.jpeg", title: "CHARVIS 1.0 (5/6) — Eliminar ítem", caption: "Eliminar ítem" },
-          { src: "assets/img/charvis-6-whatsapp.jpeg", title: "CHARVIS 1.0 (6/6) — Envío por WhatsApp", caption: "Envío por WhatsApp" }
+          { src: "assets/img/charvis-6-whatsapp.jpeg", fallbackSrc: "assets/img/charvis-6-whatsapp.jpg", title: "CHARVIS 1.0 (6/6) — Envío por WhatsApp", caption: "Envío por WhatsApp" }
         ]
       };
+
+      function bindImageFallback(imgEl, item) {
+        if (!imgEl) return;
+        imgEl.onerror = null;
+        if (item && item.fallbackSrc) {
+          imgEl.onerror = () => {
+            imgEl.onerror = null;
+            imgEl.src = item.fallbackSrc;
+          };
+        }
+      }
 
       function applyCarouselIndex(carouselEl, targetIdx) {
         const groupKey = carouselEl.dataset.carouselGroup;
@@ -1527,6 +1159,7 @@
         const dots = Array.from(carouselEl.querySelectorAll(".carousel-dot"));
 
         if (imgEl) {
+          bindImageFallback(imgEl, item);
           imgEl.src = item.src;
           imgEl.alt = item.title;
           imgEl.dataset.caption = item.caption;
@@ -1552,7 +1185,6 @@
         return 0;
       }
 
-      // Control aislado para flechas y puntos de cada carrusel con grupo asignado
       document.addEventListener("click", (e) => {
         const prevBtn = e.target.closest("[data-carousel-prev]");
         const nextBtn = e.target.closest("[data-carousel-next]");
@@ -1623,9 +1255,12 @@
         const nextBtn = modalBody.querySelector(".modal-arrow.next");
         const dotBtns = Array.from(modalBody.querySelectorAll(".modal-gallery-dot"));
 
+        bindImageFallback(imgEl, items[current]);
+
         function updateSlide(newIdx) {
           current = ((newIdx % items.length) + items.length) % items.length;
           const item = items[current];
+          bindImageFallback(imgEl, item);
           imgEl.src = item.src;
           imgEl.alt = item.caption;
           modalTitle.textContent = item.title;
