@@ -350,13 +350,76 @@ body {
   object-fit: cover;
 }
 
-/* Carrusel compacto para CHARVIS y capturas en tarjetas */
-.charvis-carousel,
+/* Barra inferior compartida para carruseles */
+.carousel-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.carousel-bar .carousel-caption {
+  margin: 0 !important;
+  flex: 1;
+  font-size: 0.84rem !important;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+}
+
+.carousel-bar .carousel-counter {
+  position: static;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.carousel-bar .carousel-nav {
+  position: static;
+  transform: none;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+/* Carrusel vertical limpio para CHARVIS */
+.charvis-carousel {
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.charvis-phone-frame {
+  width: min(210px, 72%);
+  aspect-ratio: 9 / 16;
+  max-height: 320px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #090e15;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.charvis-phone-frame .carousel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #090e15;
+}
+
+/* Carrusel horizontal para capturas en tarjetas */
 .sheet-carousel {
   margin: 0 0 14px;
 }
 
-.charvis-carousel .carousel-stage,
 .sheet-carousel .carousel-stage {
   position: relative;
   border-radius: 12px;
@@ -369,14 +432,6 @@ body {
   justify-content: center;
 }
 
-.charvis-carousel .carousel-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  background: #0b1017;
-}
-
 .sheet-carousel .carousel-img {
   width: 100%;
   height: 100%;
@@ -386,9 +441,6 @@ body {
 }
 
 .carousel-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
   width: 30px;
   height: 30px;
   border-radius: 999px;
@@ -409,40 +461,12 @@ body {
   border-color: var(--accent);
 }
 
-.carousel-nav.prev {
-  left: 8px;
-}
-
-.carousel-nav.next {
-  right: 8px;
-}
-
-.carousel-counter {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--text);
-  background: rgba(11, 16, 23, 0.82);
-  border: 1px solid var(--border);
-  padding: 2px 8px;
-  border-radius: 999px;
-}
-
-.carousel-caption {
-  margin: 8px 0 6px !important;
-  font-size: 0.82rem !important;
-  color: var(--text-muted);
-  text-align: center;
-}
-
 .carousel-dots {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 4px 0 2px;
+  padding: 6px 0 2px;
 }
 
 .carousel-dot {
@@ -814,5 +838,10 @@ body {
 
   .hero {
     padding-top: 36px;
+  }
+
+  .charvis-phone-frame {
+    width: min(195px, 68%);
+    max-height: 290px;
   }
 }
